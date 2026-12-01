@@ -237,21 +237,21 @@
     </div>
     <div class="kpi-card red">
       <div class="kpi-lbl">Total Costs</div>
-      <div class="kpi-val" id="kpi-costs">$5,028</div>
+      <div class="kpi-val" id="kpi-costs">$5,396</div>
       <div class="kpi-sub">credit reports + leads</div>
       <span class="kpi-badge bg-red" id="kpi-costs-sub">$1,528 reports · $3,500 leads</span>
     </div>
     <div class="kpi-card purple">
       <div class="kpi-lbl">Net (Closed + Pipeline − Costs)</div>
-      <div class="kpi-val" id="kpi-total">$173,655</div>
+      <div class="kpi-val" id="kpi-total">$173,287</div>
       <div class="kpi-sub" id="kpi-total-sub">from 63 deals combined</div>
-      <span class="kpi-badge bg-purple" id="kpi-total-pct">120.6% of $144k goal</span>
+      <span class="kpi-badge bg-purple" id="kpi-total-pct">120.3% of $144k goal</span>
     </div>
     <div class="kpi-card orange">
       <div class="kpi-lbl">Remaining to 2026 Goal</div>
-      <div class="kpi-val" id="kpi-remaining">$-29,655</div>
+      <div class="kpi-val" id="kpi-remaining">$-29,287</div>
       <div class="kpi-sub">of $144k goal</div>
-      <span class="kpi-badge bg-orange" id="kpi-remaining-pct">20.6% over goal</span>
+      <span class="kpi-badge bg-orange" id="kpi-remaining-pct">20.3% over goal</span>
     </div>
     <div class="kpi-card blue">
       <div class="kpi-lbl">2027 Pipeline</div>
@@ -265,7 +265,7 @@
   <div class="mid-grid">
     <div class="card">
       <div class="sec-title" style="text-align:center">Monthly Gross Commission</div>
-      <div class="chart-wrap"><canvas id="monthlyChart" width="2350" height="460" style="display: block; box-sizing: border-box; height: 230px; width: 1175px;"></canvas></div>
+      <div class="chart-wrap"><canvas id="monthlyChart" width="2684" height="460" style="display: block; box-sizing: border-box; height: 230px; width: 1342px;"></canvas></div>
     </div>
     <div class="card">
       <div class="sec-title" style="color:#2dd4bf;text-align:center">Key Highlights (Gross Commission)</div>
@@ -1355,11 +1355,15 @@
           <td>Leads</td>
           <td class="num"><input type="number" class="ti num-i" id="cost-leads" placeholder="0" min="0" step="0.01" oninput="onCostChange()" style="max-width:140px"></td>
         </tr>
+        <tr>
+          <td>License</td>
+          <td class="num"><input type="number" class="ti num-i" id="cost-license" placeholder="0" min="0" step="0.01" oninput="onCostChange()" style="max-width:140px"></td>
+        </tr>
       </tbody>
       <tfoot>
         <tr>
           <td>Total Costs</td>
-          <td class="num" id="cost-total-cell"><strong>$5,028</strong></td>
+          <td class="num" id="cost-total-cell"><strong>$5,396</strong></td>
         </tr>
       </tfoot>
     </table>
@@ -2242,7 +2246,7 @@ let pipelineDeals = [
   }
 ];
 
-let costData = {"creditReports":1528,"leads":3500};
+let costData = {"creditReports":1528,"leads":3500,"license":368};
 
 // ── HELPERS ──────────────────────────────────────────────────
 function calcGrossComm(d) {
@@ -2717,7 +2721,7 @@ function updateKPIs() {
   const helmPipeline= pipe2026.filter(d=>!JY_ASSOC_ROLES.includes(d.role)).reduce((s,d)=>s+(calcNet(d)||0),0);
   const ytdPipeline = jyPipeline + helmPipeline;
   const ytdTotal    = ytdClosed + ytdPipeline;
-  const totalCosts  = (costData.creditReports || 0) + (costData.leads || 0);
+  const totalCosts  = (costData.creditReports || 0) + (costData.leads || 0) + (costData.license || 0);
   const netTotal    = ytdTotal - totalCosts;
   const remaining   = TARGET - netTotal;
   const closedPct   = (ytdClosed/TARGET*100).toFixed(1);
@@ -2979,7 +2983,7 @@ function showToast(icon, msg, sub) {
 const STORAGE_KEY = 'commission_dashboard_2026';
 // Timestamp of when this file's data was last baked in via Export for Web.
 // localStorage is only used if it was saved AFTER this timestamp.
-const FILE_DATA_VERSION = 1796062448239;
+const FILE_DATA_VERSION = 1796086539108;
 
 function saveData() {
   try {
@@ -3015,9 +3019,10 @@ function autoSave() {
 }
 
 function onCostChange() {
-  costData.creditReports = parseFloat(document.getElementById('cost-credit').value) || 0;
-  costData.leads         = parseFloat(document.getElementById('cost-leads').value)   || 0;
-  const total = costData.creditReports + costData.leads;
+  costData.creditReports = parseFloat(document.getElementById('cost-credit').value)  || 0;
+  costData.leads         = parseFloat(document.getElementById('cost-leads').value)    || 0;
+  costData.license       = parseFloat(document.getElementById('cost-license').value)  || 0;
+  const total = costData.creditReports + costData.leads + costData.license;
   document.getElementById('cost-total-cell').innerHTML = `<strong>${fmt(total)}</strong>`;
   updateKPIs();
   autoSave();
@@ -3026,9 +3031,11 @@ function onCostChange() {
 function loadCostInputs() {
   const cr = document.getElementById('cost-credit');
   const ld = document.getElementById('cost-leads');
+  const li = document.getElementById('cost-license');
   if (cr) cr.value = costData.creditReports || '';
   if (ld) ld.value = costData.leads || '';
-  const total = (costData.creditReports || 0) + (costData.leads || 0);
+  if (li) li.value = costData.license || '';
+  const total = (costData.creditReports || 0) + (costData.leads || 0) + (costData.license || 0);
   const cell = document.getElementById('cost-total-cell');
   if (cell) cell.innerHTML = `<strong>${fmt(total)}</strong>`;
 }
