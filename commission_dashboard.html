@@ -237,19 +237,19 @@
     </div>
     <div class="kpi-card red">
       <div class="kpi-lbl">Total Costs</div>
-      <div class="kpi-val" id="kpi-costs">$5,174</div>
+      <div class="kpi-val" id="kpi-costs">$5,042</div>
       <div class="kpi-sub">credit reports + leads</div>
-      <span class="kpi-badge bg-red" id="kpi-costs-sub">$1,306 reports · $3,500 leads</span>
+      <span class="kpi-badge bg-red" id="kpi-costs-sub">$1,174 reports · $3,500 leads</span>
     </div>
     <div class="kpi-card purple">
       <div class="kpi-lbl">Net (Closed + Pipeline − Costs)</div>
-      <div class="kpi-val" id="kpi-total">$170,857</div>
+      <div class="kpi-val" id="kpi-total">$170,989</div>
       <div class="kpi-sub" id="kpi-total-sub">from 65 deals combined</div>
       <span class="kpi-badge bg-purple" id="kpi-total-pct">118.7% of $144k goal</span>
     </div>
     <div class="kpi-card orange">
       <div class="kpi-lbl">Remaining to 2026 Goal</div>
-      <div class="kpi-val" id="kpi-remaining">$-26,857</div>
+      <div class="kpi-val" id="kpi-remaining">$-26,989</div>
       <div class="kpi-sub">of $144k goal</div>
       <span class="kpi-badge bg-orange" id="kpi-remaining-pct">18.7% over goal</span>
     </div>
@@ -1429,7 +1429,7 @@
       <tfoot>
         <tr>
           <td>Total Costs</td>
-          <td class="num" id="cost-total-cell"><strong>$5,174</strong></td>
+          <td class="num" id="cost-total-cell"><strong>$5,042</strong></td>
         </tr>
       </tfoot>
     </table>
@@ -2336,7 +2336,7 @@ let pipelineDeals = [
   }
 ];
 
-let costData = {"creditReports":1306,"leads":3500,"license":368};
+let costData = {"creditReports":1174,"leads":3500,"license":368};
 
 // ── HELPERS ──────────────────────────────────────────────────
 function calcGrossComm(d) {
@@ -3085,7 +3085,7 @@ function showToast(icon, msg, sub) {
 const STORAGE_KEY = 'commission_dashboard_2026';
 // Timestamp of when this file's data was last baked in via Export for Web.
 // localStorage is only used if it was saved AFTER this timestamp.
-const FILE_DATA_VERSION = 1798124591366;
+const FILE_DATA_VERSION = 1798127603510;
 
 function saveData() {
   try {
